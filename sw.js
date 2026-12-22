@@ -1,7 +1,7 @@
-// Keeps RISE working offline. Online, it always loads your newest files.
-const CACHE = "rise-v1";
-const FILES = ["./", "index.html", "script.js", "manifest.json",
-  "icon.svg", "icon-192.png", "icon-512.png"];
+// Keeps RISE working offline
+const CACHE = "rise-v2";
+const FILES = ["./", "index.html", "script.js", "timer.js",
+  "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
