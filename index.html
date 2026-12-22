@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#32204f">
+<title>RISE 2.0</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17112b;--card:#231a3f;--line:#3b2e63;--text:#fff4ec;--soft:#bfb0d6;--sun:#ffb37a;--rose:#e8759f;--violet:#8d6ce0;--serif:Fraunces,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;padding:calc(12px + env(safe-area-inset-top)) 16px 115px;min-height:100vh;color:var(--text);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;background:var(--night) linear-gradient(#32204f,var(--night) 460px) no-repeat}
+header{text-align:center;padding:12px 0}header h1,h2,h3{font-family:var(--serif)}
+header h1{margin:0;font-size:34px;letter-spacing:8px}header p{margin:0;color:var(--soft)}
+h2,h3{margin:0 0 10px;line-height:1.2}
+.page{display:none;max-width:520px;margin:auto}.page.active{display:block}
+.panel{background:var(--card);border-radius:22px;padding:20px;margin-bottom:14px}
+.muted,.small-note{color:var(--soft)}.small-note{font-size:12px}.center{text-align:center}
+.hero{text-align:center;margin-bottom:14px;border-radius:200px 200px 26px 26px;overflow:hidden;background:linear-gradient(#3d2a66,#a4548a 55%,#f29a7c)}
+.sky{height:150px;position:relative;overflow:hidden}
+#sun{position:absolute;width:110px;height:110px;border-radius:50%;left:calc(50% - 55px);bottom:-60px;background:#ffd9a0;box-shadow:0 0 50px 18px #ffb37a88;transition:bottom 1s}
+.ground{background:var(--card);padding:16px 12px 20px}
+.streak-number{font:700 84px/1 var(--serif);color:var(--sun);font-variant-numeric:tabular-nums}
+.clock{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.clock div{flex:1;max-width:96px;background:var(--night);border-radius:14px;padding:8px 0;color:var(--soft);font-size:12px}
+.clock b{display:block;color:var(--text);font:500 30px var(--serif);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.main-button,.support-button{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:40px;text-align:center;text-decoration:none;font-weight:700;color:#2a1230;background:linear-gradient(90deg,var(--sun),var(--rose))}
+.secondary-button,.danger-button{padding:11px 14px;border-radius:40px;border:1px solid var(--violet);background:transparent;color:var(--text)}
+.danger-button{border-color:var(--rose);color:#ffc2d6}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--night);color:var(--text);color-scheme:dark}
+.progress-bg{height:12px;background:var(--night);border-radius:20px;overflow:hidden}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--rose),var(--sun))}
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.milestone{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;border:2px dashed var(--line);color:var(--soft);font-size:12px}
+.milestone.unlocked{border:0;background:radial-gradient(#ffe0ae,var(--sun));color:#2a1230;font-weight:700}
+#quote{font:500 22px/1.35 var(--serif)}
+#calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+#calendarGrid div{padding:9px 0;border-radius:40px;font-size:13px}
+#calendarGrid .completed{background:var(--violet)}#calendarGrid .today{outline:2px solid var(--sun)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chart{display:flex;align-items:end;gap:7px;height:130px}
+.chart-column{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.chart-bar{width:75%;max-width:30px;border-radius:30px}.chart-label{font-size:11px;color:var(--soft)}
+.journal-entry{background:var(--night);padding:14px;border-radius:14px;margin-top:12px;overflow-wrap:anywhere}
+.journal-entry small{color:var(--sun)}.journal-entry p{white-space:pre-wrap}
+.entry-actions{display:flex;gap:8px}.entry-actions button{flex:1}
+.bottom-nav{position:fixed;z-index:10;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;padding:6px;border-radius:40px;background:#2c2150;box-shadow:0 8px 30px #0008}
+.nav-btn{flex:1;border:0;border-radius:40px;padding:6px 0;background:transparent;color:var(--soft);display:flex;flex-direction:column;align-items:center}
+.nav-btn span{font-size:20px}.nav-btn small{font-size:11px}.nav-btn.active{background:var(--night);color:var(--sun)}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;z-index:30;background:#0d0919ee;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+#dialog{z-index:40}
+.toast{position:fixed;z-index:50;left:16px;right:16px;bottom:100px;max-width:420px;margin:auto;padding:14px;text-align:center;border-radius:16px;background:var(--text);color:#2a1230;pointer-events:none;opacity:0;visibility:hidden;transition:.25s}
+.toast.show{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>RISE</h1><p>Become better, one day at a time.</p></header>
+<main>
+<section id="homePage" class="page active">
+<div class="hero"><div class="sky"><div id="sun"></div></div><div class="ground">
+<div class="streak-number" id="streak">0</div><div>days clean</div>
+<div class="clock" role="timer"><div><b id="hh">00</b>hours</div><div><b id="mm">00</b>minutes</div><div><b id="ss">00</b>seconds</div></div>
+<div id="message" class="muted">Start your journey today.</div>
+</div></div>
+<div class="panel"><h3>Your progress</h3><p>Best streak: <strong id="best">0</strong> days</p><p>Goal: <strong id="goal">30</strong> days</p><div class="progress-bg"><div id="progressBar"></div></div><p id="progressText" class="muted">0% of your goal</p></div>
+<div class="panel"><h3>Milestones</h3><div class="milestones"><div id="m7" class="milestone">7 days</div><div id="m14" class="milestone">14 days</div><div id="m30" class="milestone">30 days</div><div id="m90" class="milestone">90 days</div></div></div>
+<div class="panel center"><h3>Daily motivation</h3><p id="quote">Progress, not perfection.</p><button class="main-button" id="newQuote">New motivation</button></div>
+<div class="panel"><h3>Support RISE</h3><p class="muted">Help support the development of more useful apps.</p><a class="support-button" href="https://buymeacoffee.com/risinghigh" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a></div>
+</section>
+<section id="calendarPage" class="page">
+<div class="panel"><h2>Progress calendar</h2><p id="calendarMonth" class="center"></p><div id="calendarGrid"></div><p class="small-note center">Purple dates show the days since your start date.</p></div>
+<div class="panel"><h2>Weekly statistics</h2><div class="row center"><div><h2 id="weeklyDays">0</h2><small class="muted">Tracked days</small></div><div><h2 id="weeklyPercent">0%</h2><small class="muted">Of the week</small></div></div><div id="weeklyChart" class="chart"></div><p id="weeklyMessage" class="muted center"></p></div>
+<div class="panel"><h2>Monthly statistics</h2><h2 id="monthlyDays">0</h2><p class="muted">Tracked days this month</p><p>Total elapsed streak days: <strong id="totalDays">0</strong></p></div>
+</section>
+<section id="journalPage" class="page">
+<div class="panel"><h2>My private journal</h2><p class="muted">Your thoughts, your progress, your story.</p>
+<div id="journalLocked"><p>Your journal is protected by your PIN.</p><button class="main-button" id="unlockJournal">Unlock journal</button></div>
+<div id="journalEditor" class="hidden"><textarea id="journalInput" rows="6" placeholder="Write about your day..."></textarea><button class="main-button" id="saveJournal">Save entry</button><button class="secondary-button" id="lockJournal" style="width:100%;margin-top:10px">Lock journal</button></div></div>
+<div id="journalListPanel" class="panel hidden"><h3>My entries</h3><div id="journalEntries"></div></div>
+</section>
+<section id="settingsPage" class="page">
+<div class="panel"><h2>Settings</h2><label for="startDate">Journey start date</label><input type="date" id="startDate"><label for="startTime">Start time</label><input type="time" id="startTime" step="1"><button class="main-button" id="saveDate">Save start</button></div>
+<div class="panel"><h3>Streak goal</h3><select id="goalSelect" aria-label="Streak goal"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option><option value="365">365 days</option></select><button class="main-button" id="saveGoal">Save goal</button></div>
+<div class="panel"><h3>Journal PIN</h3><p class="small-note">Set or change the PIN used to encrypt your journal. Remember it: it cannot be recovered if forgotten.</p><button class="main-button" id="changePin">Set / change journal PIN</button></div>
+<div class="panel"><h3>Daily reminder</h3><label for="reminderTime">Reminder time</label><input type="time" id="reminderTime" value="20:00"><label><input type="checkbox" id="reminderEnabled" style="width:auto"> Enable reminder</label><button class="main-button" id="saveReminder">Save reminder</button><p class="small-note">Reminders are checked while RISE is open. Background notifications are not guaranteed.</p></div>
+<div class="panel"><h3>Backup and restore</h3><p class="small-note">Export a backup of your streak and encrypted journal. Keep your journal PIN safe.</p><button class="main-button" id="exportBackup">Download backup file</button><button class="main-button" id="copyBackup">Copy backup</button><textarea id="backupText" rows="4" placeholder="Paste a backup here to restore it"></textarea><button class="secondary-button" id="restoreText" style="width:100%">Restore pasted backup</button><label for="importFile">Restore a RISE backup</label><input type="file" id="importFile" accept=".json,application/json"><p class="small-note">Restoring replaces the current RISE data. Export a backup first.</p></div>
+<div class="panel"><h3>Start again</h3><button class="main-button" id="reset">Reset streak</button></div>
+<div class="panel center"><h3>RISE 2.0</h3><p class="muted">Build better habits. One day at a time.</p></div>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-btn active" data-page="homePage"><span>⌂</span><small>Home</small></button>
+<button class="nav-btn" data-page="calendarPage"><span>▦</span><small>Calendar</small></button>
+<button class="nav-btn" data-page="journalPage"><span>▤</span><small>Journal</small></button>
+<button class="nav-btn" data-page="settingsPage"><span>⚙</span><small>Settings</small></button>
+</nav>
+<div id="pinModal" class="modal hidden"><div class="modal-card"><h2 id="pinTitle">Protect your journal</h2><p id="pinDescription" class="muted">Create a 4–12 digit PIN.</p><input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN"><input id="pinConfirm" type="password" inputmode="numeric" maxlength="12" placeholder="Confirm PIN" class="hidden"><button class="main-button" id="pinSubmit">Continue</button><button class="secondary-button" id="pinCancel" style="width:100%;margin-top:10px">Cancel</button><p class="small-note">Your journal uses device-side encryption where supported. Never forget your PIN.</p></div></div>
+<div id="dialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dialogText"><div class="modal-card center"><p id="dialogText"></p><button class="main-button" id="dialogOk">OK</button><button class="secondary-button" id="dialogCancel" style="width:100%;margin-top:10px">Cancel</button></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+// Remember the saved best before the app recalculates it
+let savedBest = 0;
+try { savedBest = Number(JSON.parse(localStorage.getItem("rise_offline_v1")).best) || 0; } catch {}
+</script>
+<script src="script.js"></script>
+<script src="timer.js"></script>
+</body>
+</html>
